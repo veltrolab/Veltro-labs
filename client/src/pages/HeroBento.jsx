@@ -16,12 +16,12 @@ const serviceItems = [
 ];
 
 const techCards = [
-  { name: 'React 19 / Vite', category: 'Frontend', top: '12%', left: '8%' },
-  { name: 'Three.js / WebGL', category: '3D & Shaders', top: '12%', right: '8%' },
-  { name: 'Tailwind CSS', category: 'Styling', top: '45%', left: '4%' },
-  { name: 'Node.js / Express', category: 'Backend', top: '45%', right: '4%' },
-  { name: 'TypeScript', category: 'Architecture', bottom: '8%', left: '20%' },
-  { name: 'AWS / Docker', category: 'Cloud & CI/CD', bottom: '8%', right: '20%' },
+  { name: 'React 19 / Vite', category: 'Frontend', positionClass: 'lg:top-[12%] lg:left-[8%]' },
+  { name: 'Three.js / WebGL', category: '3D & Shaders', positionClass: 'lg:top-[12%] lg:right-[8%]' },
+  { name: 'Tailwind CSS', category: 'Styling', positionClass: 'lg:top-[45%] lg:left-[4%]' },
+  { name: 'Node.js / Express', category: 'Backend', positionClass: 'lg:top-[45%] lg:right-[4%]' },
+  { name: 'TypeScript', category: 'Architecture', positionClass: 'lg:bottom-[8%] lg:left-[20%]' },
+  { name: 'AWS / Docker', category: 'Cloud & CI/CD', positionClass: 'lg:bottom-[8%] lg:right-[20%]' },
 ];
 
 const caseStudies = [
@@ -90,7 +90,7 @@ export default function Home() {
               }}
             >
               <ElectricLogo
-                src="/logo.png"
+                src={`${import.meta.env.BASE_URL}logo.png`}
                 color="#000000"
                 glowColor="#84cc16"
                 scale={0.85}
@@ -189,8 +189,11 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="relative w-full max-w-6xl mx-auto h-[600px] flex items-center justify-center px-4">
-          <div className="w-[360px] h-[440px] sm:w-[460px] sm:h-[540px] rounded-3xl overflow-hidden bg-[#17191D] relative z-10">
+        {/* Responsive Container: Stacked grid on mobile, absolute floating container on desktop */}
+        <div className="relative w-full max-w-6xl mx-auto h-auto lg:h-[600px] flex flex-col lg:block items-center justify-center px-4">
+          
+          {/* Dither Veil Center Canvas */}
+          <div className="w-[320px] h-[400px] sm:w-[460px] sm:h-[540px] rounded-3xl overflow-hidden bg-[#17191D] relative z-10 lg:absolute lg:inset-0 lg:m-auto">
             <DitherVeil
               src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
               pattern="bayer"
@@ -213,28 +216,26 @@ export default function Home() {
             />
           </div>
 
-          {techCards.map((tech, index) => (
-            <div
-              key={index}
-              style={{
-                top: tech.top,
-                bottom: tech.bottom,
-                left: tech.left,
-                right: tech.right,
-              }}
-              className="absolute hidden md:flex flex-col gap-1 px-4 py-3 bg-[#111317]/90 backdrop-blur-md border border-lime/30 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-30 min-w-[160px]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-lime">
-                  {tech.category}
+          {/* Tech Stack Cards */}
+          <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:block gap-4 mt-8 lg:mt-0 z-30">
+            {techCards.map((tech, index) => (
+              <div
+                key={index}
+                className={`relative lg:absolute ${tech.positionClass} flex flex-col gap-1 px-4 py-3 bg-[#111317]/95 backdrop-blur-md border border-lime/30 hover:border-lime transition-colors rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] min-w-[160px]`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-lime">
+                    {tech.category}
+                  </span>
+                  <span className="w-2 h-2 rounded-full bg-lime shrink-0"></span>
+                </div>
+                <span className="text-xs sm:text-sm font-semibold text-ivory">
+                  {tech.name}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-lime"></span>
               </div>
-              <span className="text-sm font-semibold text-ivory">
-                {tech.name}
-              </span>
-            </div>
-          ))}
+            ))}
+          </div>
+
         </div>
       </section>
 
