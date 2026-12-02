@@ -1,11 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { navLinks } from '../data/mockData';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+
+  // Route change hone par top par scroll aur mobile drawer close
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setIsOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -17,20 +24,24 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#191816]/90 backdrop-blur-md border-b border-[#EFECE6]/10'
-          : 'bg-[#191816] border-b border-[#EFECE6]/10'
+          ? 'bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#181815]/10 shadow-xs'
+          : 'bg-[#FAF8F5] border-b border-[#181815]/10'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Editorial Logo with Terracotta Dot */}
-        <Link to="/" className="flex items-center gap-1.5 group">
-          <span className="font-heading text-xl sm:text-2xl font-bold tracking-[0.14em] text-[#EFECE6] uppercase">
+        <Link
+          to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center gap-1.5 group cursor-pointer"
+        >
+          <span className="font-heading text-xl sm:text-2xl font-bold tracking-[0.14em] text-[#181815] uppercase">
             VELTRO
-            <span className="font-normal text-[#9A958E] group-hover:text-[#EFECE6] transition-colors">
+            <span className="font-normal text-[#6E6A63] group-hover:text-[#181815] transition-colors">
               LABS
             </span>
           </span>
-          <span className="w-2 h-2 rounded-full bg-[#D96B43] inline-block translate-y-[1px]" />
+          <span className="w-2 h-2 rounded-full bg-[#D66A43] inline-block translate-y-[1px]" />
         </Link>
 
         {/* Desktop Navigation - Clean Editorial Index Style */}
@@ -39,11 +50,12 @@ export default function Navbar() {
             <NavLink
               key={link.name}
               to={link.href}
+              end={link.href === '/'}
               className={({ isActive }) =>
-                `group relative py-1 text-xs uppercase tracking-[0.12em] font-medium transition-colors flex items-center gap-1.5 ${
+                `group relative py-1 text-xs uppercase tracking-[0.12em] font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                   isActive
-                    ? 'text-[#EFECE6]'
-                    : 'text-[#8E8982] hover:text-[#EFECE6]'
+                    ? 'text-[#181815] font-semibold'
+                    : 'text-[#6E6A63] hover:text-[#181815]'
                 }`
               }
             >
@@ -52,8 +64,8 @@ export default function Navbar() {
                   <span
                     className={`font-mono text-[10px] transition-colors ${
                       isActive
-                        ? 'text-[#D96B43]'
-                        : 'text-[#5C5852] group-hover:text-[#D96B43]'
+                        ? 'text-[#D66A43]'
+                        : 'text-[#8D887E] group-hover:text-[#D66A43]'
                     }`}
                   >
                     0{idx + 1}
@@ -61,7 +73,7 @@ export default function Navbar() {
                   <span>{link.name}</span>
                   {/* Subtle active dot */}
                   {isActive && (
-                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#D96B43]" />
+                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#D66A43]" />
                   )}
                 </>
               )}
@@ -69,16 +81,19 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right Side: Live Status + Sharp Architectural CTA */}
+        {/* Right Side: Status + Sharp Architectural CTA */}
         <div className="hidden md:flex items-center gap-6">
-          <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#8E8982]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D96B43] animate-pulse" />
-            <span>Available for Q1</span>
-          </div>
+          <Link
+            to="/contact"
+            className="hidden xl:flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#6E6A63] hover:text-[#181815] transition-colors cursor-pointer"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D66A43] animate-pulse" />
+            <span>Available for Projects</span>
+          </Link>
 
           <Link
             to="/contact"
-            className="group px-5 py-2.5 rounded-sm bg-[#EFECE6] text-[#191816] hover:bg-[#D96B43] hover:text-[#EFECE6] font-medium text-xs uppercase tracking-[0.12em] transition-all duration-300 flex items-center gap-2"
+            className="group px-5 py-2.5 rounded-sm bg-[#181815] text-white hover:bg-[#D66A43] font-medium text-xs uppercase tracking-[0.12em] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-sm"
           >
             <span>Let's Talk</span>
             <ArrowUpRight
@@ -90,9 +105,11 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Toggle Menu"
-          className="lg:hidden p-2 text-[#EFECE6] hover:text-[#D96B43] transition-colors focus:outline-none"
+          aria-expanded={isOpen}
+          className="lg:hidden p-2 text-[#181815] hover:text-[#D66A43] transition-colors focus:outline-none cursor-pointer"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -100,19 +117,20 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden bg-[#191816] border-b border-[#EFECE6]/15 px-6 py-8 flex flex-col gap-5">
+        <div className="lg:hidden bg-[#FAF8F5] border-b border-[#181815]/15 px-6 py-8 flex flex-col gap-5 shadow-xl">
           {navLinks.map((link, idx) => (
             <NavLink
               key={link.name}
               to={link.href}
+              end={link.href === '/'}
               onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
-                `flex items-baseline gap-4 py-2 border-b border-[#EFECE6]/10 text-xl font-medium transition-colors ${
-                  isActive ? 'text-[#D96B43]' : 'text-[#EFECE6]'
+                `flex items-baseline gap-4 py-2 border-b border-[#181815]/10 text-xl font-medium transition-colors ${
+                  isActive ? 'text-[#D66A43] font-semibold' : 'text-[#181815]'
                 }`
               }
             >
-              <span className="font-mono text-xs text-[#D96B43]">
+              <span className="font-mono text-xs text-[#D66A43]">
                 0{idx + 1}
               </span>
               <span>{link.name}</span>
@@ -122,7 +140,7 @@ export default function Navbar() {
           <Link
             to="/contact"
             onClick={() => setIsOpen(false)}
-            className="mt-3 w-full py-3.5 rounded-sm bg-[#D96B43] text-[#EFECE6] font-medium text-xs uppercase tracking-[0.14em] flex items-center justify-center gap-2"
+            className="mt-3 w-full py-3.5 rounded-sm bg-[#D66A43] text-white font-medium text-xs uppercase tracking-[0.14em] flex items-center justify-center gap-2 shadow-sm"
           >
             <span>Let's Talk</span>
             <ArrowUpRight size={16} />

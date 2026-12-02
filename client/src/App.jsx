@@ -1,6 +1,8 @@
-import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom'; // <-- BrowserRouter ki jagah HashRouter
+import React, { useEffect } from 'react';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import Lenis from 'lenis';
 import ScrollToTop from './components/ScrollToTop';
+import MagneticCursor from './components/MagneticCursor';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/HeroBento';
@@ -12,10 +14,31 @@ import Insights from './pages/Insights';
 import Contact from './pages/Contact';
 
 export default function App() {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      smooth: true,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
   return (
     <Router>
+      <MagneticCursor />
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-graphite text-ivory font-sans selection:bg-lime selection:text-graphite">
+      <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#181815] font-sans selection:bg-[#D66A43] selection:text-white">
         <Navbar />
         <main className="flex-grow">
           <Routes>
