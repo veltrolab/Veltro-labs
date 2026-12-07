@@ -1,305 +1,249 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, Zap, Shield, Cpu, Activity, Layers, Server } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 
 const solutionsData = [
   {
     id: 'fintech',
     tabName: 'Fintech & Web3',
-    title: 'High-Frequency Financial Platforms & WebGL Trading UIs',
-    subtitle: 'Engineered for sub-millisecond execution, ironclad security, and real-time data visualization.',
-    description:
-      'Traditional banking and crypto platforms often suffer from latency and clunky interfaces. We engineer high-performance WebGL dashboards and secure backend ledgers capable of handling massive transaction volumes without dropping a frame.',
-    metrics: [
-      { label: 'Latency Reduction', value: '< 12ms' },
-      { label: 'Uptime Guarantee', value: '99.99%' },
-      { label: 'Transaction Security', value: 'SOC2 Ready' },
-    ],
+    eyebrow: '01 / Financial technology',
+    title: 'Financial products built for clarity, speed and trust.',
+    subtitle: 'Real-time interfaces and dependable systems for data-heavy financial experiences.',
+    description: 'Financial products need to make complex information feel clear. We bring together responsive interfaces, live data visualisation and considered system architecture to help teams build experiences that feel fast, understandable and dependable.',
     features: [
-      'Real-time WebSocket data feeds with zero UI freezing',
-      'Custom WebGL charts and 3D portfolio visualizers',
-      'Encrypted transaction pipelines and audit logs',
-      'Automated failover and multi-region cloud deployment',
+      'Live data interfaces designed to stay responsive',
+      'Custom charts and interactive portfolio visualisations',
+      'Secure transaction flows and traceable audit logs',
+      'Resilient deployment patterns for critical services',
     ],
-    stack: ['React 19', 'Three.js', 'Node.js', 'PostgreSQL', 'Redis'],
+    stack: ['React', 'Three.js', 'Node.js', 'PostgreSQL', 'Redis'],
     image: 'https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=1000&auto=format&fit=crop',
+    imageAlt: 'Financial data displayed across a digital interface',
+    focus: ['Real-time data', 'Security-minded design', 'System resilience'],
   },
   {
     id: 'ai-enterprises',
-    tabName: 'AI & SaaS Scaleups',
-    title: 'Autonomous Enterprise Workflows & RAG Knowledge Systems',
-    subtitle: 'Scaling fast-growing SaaS products with robust microservices and intelligent automation.',
-    description:
-      'When your user base explodes from hundreds to hundreds of thousands, your infrastructure needs to scale instantly. We integrate custom LLM pipelines, vector databases, and resilient cloud architectures into your product.',
-    metrics: [
-      { label: 'Query Speedup', value: '4.2x' },
-      { label: 'Ops Cost Saved', value: '35%' },
-      { label: 'API Response', value: '180ms' },
-    ],
+    tabName: 'AI & SaaS',
+    eyebrow: '02 / Intelligent products',
+    title: 'Make intelligent software useful in the real world.',
+    subtitle: 'Scalable SaaS foundations and AI workflows designed around actual business needs.',
+    description: 'An AI feature is only valuable when it fits naturally into the product around it. We help shape connected workflows, knowledge retrieval experiences and scalable application foundations that make complex capabilities easier to use and maintain.',
     features: [
-      'Custom RAG pipelines trained on internal company knowledge',
-      'Automated customer support routing and document extraction',
-      'Scalable multi-tenant database architecture',
-      'Token usage caching and latency optimization',
+      'Knowledge retrieval workflows connected to internal content',
+      'Support routing and document-processing automation',
+      'Multi-tenant application and data architecture',
+      'Caching and performance optimisation for AI requests',
     ],
     stack: ['OpenAI / Claude', 'Python', 'LangChain', 'Vector DB', 'AWS'],
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop',
+    imageAlt: 'Abstract digital visual representing intelligent software',
+    focus: ['Useful automation', 'Connected knowledge', 'Scalable foundations'],
   },
   {
     id: 'ecommerce',
-    tabName: 'High-End E-Commerce',
-    title: 'Immersive Product Showcases & Headless Commerce',
-    subtitle: 'Blazing-fast storefronts paired with interactive 3D product configurations.',
-    description:
-      'Standard template stores lose high-value buyers. We build custom headless commerce experiences featuring interactive 3D product models, lightning-fast static generation, and frictionless checkout flows.',
-    metrics: [
-      { label: 'Conversion Lift', value: '+28%' },
-      { label: 'Page Load Speed', value: '0.8s' },
-      { label: 'Mobile Bounce Rate', value: '-42%' },
-    ],
+    tabName: 'E-Commerce',
+    eyebrow: '03 / Digital commerce',
+    title: 'Turn product discovery into a better experience.',
+    subtitle: 'Distinctive storefronts that balance visual impact with a frictionless buying journey.',
+    description: 'A storefront should do more than display a catalogue. We create considered commerce experiences with strong product presentation, responsive performance and thoughtful interactions across desktop and mobile.',
     features: [
-      'Interactive 3D product models right in the browser',
-      'Headless Shopify / MedusaJS backend integration',
-      'Optimized global CDN delivery for instant asset loading',
-      'Custom micro-interactions and high-end typography',
+      'Interactive product presentations and 3D experiences',
+      'Headless commerce integrations where they make sense',
+      'Performance-minded asset delivery and page structure',
+      'Custom interactions, clear navigation and checkout flows',
     ],
     stack: ['Next.js', 'Tailwind CSS', 'Three.js', 'Stripe API', 'GraphQL'],
     image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1000&auto=format&fit=crop',
+    imageAlt: 'Minimal digital workspace and product design setup',
+    focus: ['Product storytelling', 'Mobile experience', 'Fast storefronts'],
   },
   {
     id: 'infrastructure',
     tabName: 'DevOps & Security',
-    title: 'Zero-Downtime Infrastructure & Automated CI/CD',
-    subtitle: 'Bulletproof cloud environments designed to withstand high-traffic spikes and security audits.',
-    description:
-      'Eliminate server anxiety. We design automated containerized deployment pipelines, implement strict IAM security protocols, and configure 24/7 monitoring so your engineers can focus purely on shipping code.',
-    metrics: [
-      { label: 'Deployment Time', value: '< 3 mins' },
-      { label: 'Security Score', value: 'A+' },
-      { label: 'Downtime Incidents', value: '0' },
-    ],
+    eyebrow: '04 / Cloud infrastructure',
+    title: 'Build the foundations that keep products moving.',
+    subtitle: 'Practical deployment, monitoring and security foundations for growing teams.',
+    description: 'Reliable products depend on the systems behind them. We help teams improve delivery workflows, organise cloud infrastructure and introduce monitoring and security practices that make day-to-day engineering more predictable.',
     features: [
-      'Docker containerization and Kubernetes orchestration',
-      'Automated GitHub Actions CI/CD test and deploy pipelines',
-      'Cloudflare DDoS protection and WAF configuration',
-      'Real-time metrics logging and automated Slack alerts',
+      'Containerisation and orchestration planning',
+      'Automated CI/CD pipelines for testing and deployment',
+      'WAF, DDoS protection and access-control configuration',
+      'Centralised monitoring, logging and alert workflows',
     ],
     stack: ['Docker', 'Kubernetes', 'AWS', 'Terraform', 'Cloudflare'],
     image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1000&auto=format&fit=crop',
+    imageAlt: 'Server infrastructure in a modern data centre',
+    focus: ['Repeatable releases', 'Observability', 'Security practices'],
   },
 ];
 
 const roadmapSteps = [
-  { step: '01', title: 'Technical Audit & Blueprint', desc: 'We analyze your current bottlenecks, security posture, and performance metrics.' },
-  { step: '02', title: 'Architecture Prototyping', desc: 'Building high-fidelity interactive wireframes and scalable backend schemas.' },
-  { step: '03', title: 'Agile Sprint Execution', desc: 'Bi-weekly shipping cycles with continuous staging deployments and reviews.' },
-  { step: '04', title: 'Zero-Downtime Handover', desc: 'Smooth production migration, team training, and 24/7 monitoring setup.' },
+  { step: '01', title: 'Understand the system', desc: 'We start with your goals, current architecture and the friction points that matter most.' },
+  { step: '02', title: 'Shape the approach', desc: 'We map the experience and technical direction before committing to implementation.' },
+  { step: '03', title: 'Build in clear stages', desc: 'Work moves through focused milestones, with regular reviews and room for refinement.' },
+  { step: '04', title: 'Prepare for what’s next', desc: 'We document the work and plan a practical handover, deployment and ongoing support path.' },
 ];
 
 export default function Solutions() {
   const [activeTab, setActiveTab] = useState(0);
   const solution = solutionsData[activeTab];
 
+  const changeSolution = (direction) => {
+    setActiveTab((current) => (current + direction + solutionsData.length) % solutionsData.length);
+  };
+
   return (
-    <div className="min-h-screen bg-[#17191D] text-ivory pt-36 pb-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="max-w-3xl mb-16">
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-lime mb-4">
-            Industry Solutions
-          </p>
-          <h1 className="text-4xl sm:text-6xl font-bold font-heading tracking-tight text-ivory leading-[1.1] mb-6">
-            Tailored architectures for your exact market vertical.
-          </h1>
-          <p className="text-steel text-base sm:text-lg leading-relaxed">
-            Explore how we solve complex technical bottlenecks across high-stakes industries with precision engineering.
-          </p>
-        </div>
-
-        {/* Interactive Industry Tabs */}
-        <div className="flex flex-wrap gap-3 mb-12 border-b border-steel/20 pb-6">
-          {solutionsData.map((item, index) => {
-            const isActive = index === activeTab;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(index)}
-                className={`px-6 py-3 rounded-xl font-mono text-xs uppercase tracking-wider transition-all duration-200 border ${
-                  isActive
-                    ? 'bg-lime text-graphite font-bold border-lime shadow-[0_0_20px_rgba(132,204,22,0.3)]'
-                    : 'bg-[#111317] text-steel border-steel/20 hover:border-lime/40 hover:text-ivory'
-                }`}
-              >
-                {item.tabName}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Solution Content Display */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#111317] border border-steel/20 rounded-3xl p-8 sm:p-12 shadow-2xl">
-          
-          {/* Left: Details */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <div className="inline-block text-xs font-mono uppercase tracking-widest text-lime mb-3 px-3 py-1 bg-lime/10 border border-lime/30 rounded-full">
-                // {solution.tabName.toUpperCase()}
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-bold text-ivory mb-4 leading-tight">
-                {solution.title}
-              </h2>
-              <p className="text-lime text-sm sm:text-base font-mono mb-6">
-                {solution.subtitle}
+    <main className="min-h-screen overflow-hidden bg-[#F2EFE8] pt-28 pb-24 text-[#252720] sm:pt-36">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <section className="relative pb-16 sm:pb-24">
+          <div className="mb-8 flex items-center gap-3">
+            <span className="h-px w-10 bg-[#C65D3A]" />
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8A8176]">Solutions / Industry perspectives</p>
+          </div>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <h1 className="max-w-5xl text-[clamp(3.4rem,8.5vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.075em]">
+                Technology shaped<br />around <span className="font-serif italic font-normal text-[#C65D3A]">your world.</span>
+              </h1>
+            </div>
+            <div className="max-w-md pb-2 lg:col-span-4 lg:justify-self-end">
+              <p className="text-base leading-7 text-[#706D64] sm:text-lg sm:leading-8">
+                Different industries carry different challenges. We bring product thinking and engineering together to solve the ones that matter.
               </p>
-              <p className="text-steel text-sm sm:text-base leading-relaxed mb-8">
-                {solution.description}
-              </p>
-
-              {/* Metrics Grid */}
-              <div className="grid grid-cols-3 gap-4 mb-8 pt-6 border-t border-steel/15">
-                {solution.metrics.map((m, mIdx) => (
-                  <div key={mIdx} className="bg-[#17191D] p-4 rounded-xl border border-steel/15">
-                    <span className="block text-xl sm:text-2xl font-bold font-mono text-lime mb-1">
-                      {m.value}
-                    </span>
-                    <span className="text-[11px] font-mono uppercase text-steel block">
-                      {m.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Key Features */}
-              <div className="space-y-3 mb-8">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-steel mb-3">
-                  Core Engineering Highlights
-                </h4>
-                {solution.features.map((feat, fIdx) => (
-                  <div key={fIdx} className="flex items-start gap-3 text-sm text-ivory/85">
-                    <CheckCircle2 size={16} className="text-lime shrink-0 mt-1" />
-                    <span>{feat}</span>
-                  </div>
-                ))}
+              <div className="mt-7 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[#8A8176]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C9C2B7] text-[#C65D3A]"><ChevronDown size={15} /></span>
+                Explore our focus areas
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Bottom Action & Stack */}
-            <div className="pt-6 border-t border-steel/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div>
-                <span className="text-[11px] font-mono uppercase text-steel block mb-2">
-                  Primary Stack
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {solution.stack.map((s, sIdx) => (
-                    <span key={sIdx} className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#17191D] text-steel border border-steel/20">
-                      {s}
-                    </span>
-                  ))}
+        <section className="relative mb-20 h-[300px] overflow-hidden sm:h-[440px] lg:h-[570px]">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1800&auto=format&fit=crop" alt="Thoughtfully designed modern workspace" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#171914]/65 via-[#171914]/15 to-transparent" />
+          <div className="absolute bottom-7 left-6 max-w-xl text-[#F2EFE8] sm:bottom-12 sm:left-12">
+            <p className="mb-4 text-[10px] uppercase tracking-[0.25em] text-[#E8B19B]">One approach. Different applications.</p>
+            <p className="text-2xl leading-tight tracking-[-0.04em] sm:text-4xl">The right technology should make the difficult feel simpler.</p>
+          </div>
+          <span className="absolute right-6 top-6 text-[10px] uppercase tracking-[0.2em] text-white/75 sm:right-10 sm:top-10">Veltro Labs / 2026</span>
+        </section>
+
+        <section className="pb-24 sm:pb-32" aria-labelledby="industry-heading">
+          <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#D8D2C8] pb-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-3 text-[10px] uppercase tracking-[0.22em] text-[#C65D3A]">Where we work</p>
+              <h2 id="industry-heading" className="text-3xl tracking-[-0.055em] sm:text-5xl">Explore by industry.</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-[#817B71]">Select an area to see the challenges, capabilities and technologies we focus on.</p>
+          </div>
+
+          <div className="grid gap-2 border-b border-[#D8D2C8] pb-6 sm:grid-cols-2 lg:grid-cols-4">
+            {solutionsData.map((item, index) => {
+              const isActive = index === activeTab;
+              return (
+                <button key={item.id} type="button" onClick={() => setActiveTab(index)} aria-pressed={isActive}
+                  className={`group flex min-h-[76px] items-center justify-between border px-4 py-4 text-left transition-colors duration-200 sm:px-5 ${
+                    isActive ? 'border-[#252720] bg-[#252720] text-[#F2EFE8]' : 'border-[#D8D2C8] bg-transparent text-[#625F57] hover:border-[#C65D3A] hover:text-[#252720]'
+                  }`}>
+                  <span>
+                    <span className={`mb-1 block text-[9px] uppercase tracking-[0.2em] ${isActive ? 'text-[#E8A58B]' : 'text-[#A39B8F]'}`}>0{index + 1}</span>
+                    <span className="text-sm font-medium sm:text-base">{item.tabName}</span>
+                  </span>
+                  <ArrowUpRight size={17} className={`transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isActive ? 'text-[#E8A58B]' : 'text-[#A39B8F]'}`} />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid gap-10 pt-10 lg:grid-cols-12 lg:gap-14 lg:pt-14" key={solution.id}>
+            <div className="lg:col-span-7">
+              <p className="mb-5 text-[10px] uppercase tracking-[0.22em] text-[#C65D3A]">{solution.eyebrow}</p>
+              <h3 className="max-w-3xl text-4xl leading-[0.98] tracking-[-0.06em] sm:text-6xl">{solution.title}</h3>
+              <p className="mt-6 max-w-2xl text-lg leading-7 text-[#6E6A61]">{solution.subtitle}</p>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-[#817B71] sm:text-base sm:leading-8">{solution.description}</p>
+
+              <div className="mt-10 border-t border-[#D8D2C8] pt-7">
+                <p className="mb-5 text-[10px] uppercase tracking-[0.2em] text-[#8A8176]">Areas of focus</p>
+                <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                  {solution.focus.map((item) => <div key={item} className="flex items-center gap-3 text-sm text-[#4F5049]"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C65D3A]" />{item}</div>)}
                 </div>
               </div>
 
-              <Link
-                to={`/contact?solution=${solution.id}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-lime text-graphite font-semibold text-sm rounded-xl hover:bg-lime/90 transition-colors shrink-0"
-              >
-                Discuss This Solution
-                <ArrowUpRight size={16} />
+              <div className="mt-10">
+                <p className="mb-5 text-[10px] uppercase tracking-[0.2em] text-[#8A8176]">What this can include</p>
+                <ul className="divide-y divide-[#D8D2C8] border-y border-[#D8D2C8]">
+                  {solution.features.map((feature, index) => <li key={feature} className="flex gap-4 py-4 text-sm leading-6 text-[#55564F]"><span className="pt-0.5 font-mono text-[10px] text-[#C65D3A]">0{index + 1}</span><span>{feature}</span></li>)}
+                </ul>
+              </div>
+
+              <div className="mt-8">
+                <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-[#8A8176]">Technologies we work with</p>
+                <div className="flex flex-wrap gap-2">
+                  {solution.stack.map((item) => <span key={item} className="border border-[#D2CBC0] px-3 py-2 text-[11px] tracking-wide text-[#706D64]">{item}</span>)}
+                </div>
+              </div>
+
+              <Link to={`/contact?solution=${solution.id}`} className="mt-10 inline-flex items-center gap-3 bg-[#C65D3A] px-6 py-4 text-xs font-medium uppercase tracking-[0.13em] text-white transition-colors hover:bg-[#A94D30]">
+                Discuss this solution <ArrowUpRight size={16} />
               </Link>
             </div>
-          </div>
 
-          {/* Right: Visual Image Showcase */}
-          <div className="lg:col-span-5 h-[400px] sm:h-[520px] rounded-2xl overflow-hidden border border-steel/20 relative group">
-            <img
-              src={solution.image}
-              alt={solution.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-transparent opacity-80"></div>
-            <div className="absolute bottom-6 left-6 right-6 p-4 bg-graphite/90 backdrop-blur-md rounded-xl border border-lime/30">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-lime block mb-1">
-                Verified Architecture v2.4
-              </span>
-              <p className="text-xs text-ivory font-mono">
-                Optimized for maximum speed, security, and enterprise uptime.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        {/* NEW SECTION: Proven Migration & Execution Roadmap */}
-        <div className="mt-28 pt-20 border-t border-steel/15">
-          <div className="max-w-3xl mb-12">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-lime mb-2">
-              Execution Roadmap
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-bold text-ivory">
-              How we take you from concept to production.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {roadmapSteps.map((r, rIdx) => (
-              <div key={rIdx} className="p-6 rounded-2xl bg-[#111317]/70 border border-steel/15 relative">
-                <span className="text-3xl font-mono font-bold text-lime/30 absolute top-4 right-4">
-                  {r.step}
-                </span>
-                <span className="text-xs font-mono text-lime uppercase tracking-wider block mb-2">
-                  Phase {r.step}
-                </span>
-                <h3 className="text-lg font-bold text-ivory mb-2">{r.title}</h3>
-                <p className="text-xs sm:text-sm text-steel leading-relaxed">{r.desc}</p>
+            <div className="lg:col-span-5">
+              <div className="relative min-h-[420px] overflow-hidden sm:min-h-[620px]">
+                <img src={solution.image} alt={solution.imageAlt} className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171914]/75 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-[#F2EFE8] sm:p-8">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.22em] text-[#E8A58B]">A considered approach</p>
+                  <p className="max-w-sm text-2xl leading-tight tracking-[-0.04em] sm:text-3xl">Built around the people who use it — and the teams who run it.</p>
+                </div>
+                <span className="absolute right-5 top-5 border border-white/40 px-3 py-2 text-[9px] uppercase tracking-[0.2em] text-white">0{activeTab + 1} / 04</span>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* NEW SECTION: Unsplash Visual Grid for Infrastructure */}
-        <div className="mt-28 pt-20 border-t border-steel/15">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-lime mb-2">
-                Enterprise Standards
-              </p>
-              <h2 className="text-2xl sm:text-4xl font-bold text-ivory">
-                Engineered for uncompromising reliability.
-              </h2>
-            </div>
-            <p className="text-steel text-sm max-w-md">
-              Every system we deploy is stress-tested against high concurrency, security vulnerabilities, and latency spikes.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="relative rounded-2xl overflow-hidden border border-steel/15 h-[320px] group">
-              <img 
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" 
-                alt="Cloud data center" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-75"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/30 to-transparent p-8 flex flex-col justify-end">
-                <span className="text-xs font-mono text-lime uppercase tracking-wider mb-1">Global Scale</span>
-                <h3 className="text-xl font-bold text-ivory">Multi-Region Cloud Deployment</h3>
-              </div>
-            </div>
-
-            <div className="relative rounded-2xl overflow-hidden border border-steel/15 h-[320px] group">
-              <img 
-                src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1000&auto=format&fit=crop" 
-                alt="Cyber security matrix" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-75"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/30 to-transparent p-8 flex flex-col justify-end">
-                <span className="text-xs font-mono text-lime uppercase tracking-wider mb-1">Ironclad Defense</span>
-                <h3 className="text-xl font-bold text-ivory">SOC2 & Enterprise Security Audits</h3>
+              <div className="mt-5 flex items-center justify-between border-b border-[#D8D2C8] pb-5">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-[#8A8176]">{solution.tabName}</span>
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => changeSolution(-1)} aria-label="Previous solution" className="flex h-11 w-11 items-center justify-center border border-[#CFC8BD] text-[#252720] transition-colors hover:border-[#C65D3A] hover:text-[#C65D3A]"><ArrowLeft size={17} /></button>
+                  <button type="button" onClick={() => changeSolution(1)} aria-label="Next solution" className="flex h-11 w-11 items-center justify-center border border-[#CFC8BD] text-[#252720] transition-colors hover:border-[#C65D3A] hover:text-[#C65D3A]"><ArrowRight size={17} /></button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
+        <section className="border-t border-[#D8D2C8] py-20 sm:py-28">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-[#C65D3A]">How we approach the work</p>
+              <h2 className="max-w-xl text-4xl leading-[0.98] tracking-[-0.06em] sm:text-6xl">From the first question to a working system.</h2>
+              <p className="mt-6 max-w-md text-sm leading-7 text-[#817B71] sm:text-base">Good engineering starts with understanding the problem. The process stays collaborative, deliberate and clear at every stage.</p>
+            </div>
+            <div className="lg:col-span-7">
+              <div className="border-t border-[#CFC8BD]">
+                {roadmapSteps.map((item) => (
+                  <div key={item.step} className="grid gap-3 border-b border-[#CFC8BD] py-6 sm:grid-cols-[70px_1fr] sm:gap-6 sm:py-8">
+                    <span className="font-mono text-sm text-[#C65D3A]">{item.step}</span>
+                    <div><h3 className="text-xl tracking-[-0.03em] sm:text-2xl">{item.title}</h3><p className="mt-2 max-w-xl text-sm leading-6 text-[#817B71]">{item.desc}</p></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden bg-[#252720] px-6 py-14 text-[#F2EFE8] sm:px-12 sm:py-20 lg:px-16">
+          <div className="absolute -right-16 -top-28 h-80 w-80 rounded-full border border-white/10" />
+          <div className="absolute -right-2 -top-14 h-52 w-52 rounded-full border border-white/10" />
+          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="mb-5 text-[10px] uppercase tracking-[0.24em] text-[#E8A58B]">Have a challenge in mind?</p>
+              <h2 className="max-w-4xl text-4xl leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-7xl">Let’s find the right way to build it.</h2>
+            </div>
+            <div className="lg:col-span-4 lg:justify-self-end">
+              <p className="mb-6 max-w-sm text-sm leading-7 text-white/60">Tell us what you’re working on. We’ll start with the problem, not a predetermined stack.</p>
+              <Link to="/contact" className="inline-flex items-center gap-3 border border-[#E8A58B] px-6 py-4 text-xs uppercase tracking-[0.15em] text-[#F2EFE8] transition-colors hover:border-[#C65D3A] hover:bg-[#C65D3A]">Start a conversation <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
