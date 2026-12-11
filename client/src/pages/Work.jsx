@@ -1,436 +1,893 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, X, CheckCircle2, Layers, Cpu, Globe, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import {
+  ArrowDownRight,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  X,
+} from "lucide-react";
 
 const projectsData = [
   {
-    id: 'project-apex',
-    title: 'Project Apex',
-    client: 'Apex Institutional Markets',
-    category: 'Fintech & SaaS',
-    year: '2026',
-    summary: 'Real-time WebGL liquidity terminal and multi-chain orderbook engine handling 40k+ concurrent streams.',
-    challenge: 'Legacy DOM-based trading dashboards froze during high-volatility market spikes, causing execution delays for institutional desks.',
-    solution: 'We replaced heavy DOM tables with a custom GPU-accelerated WebGL canvas and a low-latency Rust/Node WebSocket ingestion layer.',
-    metrics: [
-      { label: 'Frame Rate', value: '60 FPS Locked' },
-      { label: 'Tick Latency', value: '< 8ms' },
-      { label: 'Daily Volume', value: '$420M+' },
-    ],
-    stack: ['React 19', 'Three.js', 'WebGL', 'Node.js', 'Redis'],
-    image: 'https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=1200&auto=format&fit=crop',
+    id: "project-apex",
+    title: "Project Apex",
+    client: "Institutional Finance Concept",
+    category: "Fintech & SaaS",
+    year: "2026",
+    number: "01",
+    accent: "Market Intelligence",
+    summary:
+      "A high-clarity trading environment designed to make complex market information feel immediate, calm and actionable.",
+    challenge:
+      "Dense market information can become difficult to scan when every data point competes for attention. The interface needed to make fast-moving information easier to understand without adding visual noise.",
+    solution:
+      "A focused dashboard concept built around clear hierarchy, compact data visualisation and a responsive layout. The visual system prioritises legibility, useful density and quick access to key actions.",
+    stack: ["React", "Three.js", "WebGL", "Node.js", "Redis"],
+    image:
+      "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=1600&auto=format&fit=crop",
     featured: true,
   },
   {
-    id: 'nexus-core',
-    title: 'Nexus Core AI',
-    client: 'Nexus Logistics Group',
-    category: 'AI & Automation',
-    year: '2026',
-    summary: 'Autonomous supply-chain document parser and natural-language operations assistant across 14 warehouses.',
-    challenge: 'Operations teams spent 60+ hours weekly manually cross-checking customs manifests, invoices, and shipment delays.',
-    solution: 'Engineered a multi-agent RAG pipeline integrated directly with their ERP, automating 88% of manifest verification with human-in-the-loop review.',
-    metrics: [
-      { label: 'Manual Ops Cut', value: '-74%' },
-      { label: 'Doc Accuracy', value: '99.4%' },
-      { label: 'ROI Payback', value: '6 Weeks' },
-    ],
-    stack: ['Python', 'OpenAI / Claude', 'PostgreSQL', 'React', 'Docker'],
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop',
-    featured: false,
+    id: "nexus-core",
+    title: "Nexus Core AI",
+    client: "Logistics Automation Concept",
+    category: "AI & Automation",
+    year: "2026",
+    number: "02",
+    accent: "Intelligent Workflows",
+    summary:
+      "An operations workspace that brings documents, shipment updates and AI-assisted decisions into one connected view.",
+    challenge:
+      "When teams work across manifests, invoices and shipment updates, important details can get buried between disconnected tools and manual checks.",
+    solution:
+      "A unified operations interface concept with document review states, contextual AI assistance and a clear human approval step for important decisions.",
+    stack: ["Python", "LLM Workflows", "PostgreSQL", "React", "Docker"],
+    image:
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop",
   },
   {
-    id: 'kinetix-studio',
-    title: 'Kinetix Spatial Configurator',
-    client: 'Kinetix Hardware',
-    category: 'WebGL & 3D',
-    year: '2025',
-    summary: 'Interactive browser-based 3D hardware configurator with real-time PBR lighting and instant CAD-to-web compression.',
-    challenge: 'Enterprise buyers struggled to visualize modular server racks from static PDF spec sheets before placing six-figure orders.',
-    solution: 'Built a lightweight Three.js configurator with custom GLSL shaders and Draco mesh compression that loads in under 1.4 seconds on mobile and desktop.',
-    metrics: [
-      { label: 'Quote Requests', value: '+46%' },
-      { label: 'Initial Load', value: '1.3s' },
-      { label: 'Avg. Session', value: '4m 50s' },
-    ],
-    stack: ['Three.js', 'GLSL', 'TypeScript', 'Tailwind CSS', 'Cloudflare'],
-    image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop',
-    featured: false,
+    id: "kinetix-studio",
+    title: "Kinetix Spatial",
+    client: "Interactive Product Concept",
+    category: "WebGL & 3D",
+    year: "2025",
+    number: "03",
+    accent: "Spatial Commerce",
+    summary:
+      "A browser-based product configurator exploring how spatial interfaces can make technical products easier to understand.",
+    challenge:
+      "Static specification sheets rarely help buyers understand how a modular product looks, fits together or changes when configured.",
+    solution:
+      "An immersive product-viewing concept combining a clear configuration panel with a large interactive 3D stage and concise product information.",
+    stack: ["Three.js", "GLSL", "TypeScript", "Tailwind CSS"],
+    image:
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600&auto=format&fit=crop",
   },
   {
-    id: 'veltro-cloud-mesh',
-    title: 'Aether Cloud Mesh',
-    client: 'Aether SaaS Infrastructure',
-    category: 'Fintech & SaaS',
-    year: '2025',
-    summary: 'Multi-region Kubernetes orchestration control plane and real-time telemetry observability suite.',
-    challenge: 'Growing SaaS platform suffered from cascading regional outages and blind spots during traffic surges.',
-    solution: 'Architected automated blue/green deployments, distributed tracing, and self-healing AWS clusters with zero-downtime failover.',
-    metrics: [
-      { label: 'Uptime SLA', value: '99.99%' },
-      { label: 'Deploy Speed', value: '2.5 mins' },
-      { label: 'Cloud Spend', value: '-31%' },
-    ],
-    stack: ['AWS', 'Kubernetes', 'Terraform', 'Go', 'React'],
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop',
-    featured: false,
+    id: "veltro-cloud-mesh",
+    title: "Aether Cloud Mesh",
+    client: "Cloud Infrastructure Concept",
+    category: "Fintech & SaaS",
+    year: "2025",
+    number: "04",
+    accent: "Cloud Systems",
+    summary:
+      "A calm observability workspace for understanding infrastructure health across regions, services and deployments.",
+    challenge:
+      "Infrastructure dashboards often expose large amounts of technical information without making the most important signals obvious.",
+    solution:
+      "A monitoring interface concept that organises service health, deployment activity and regional status into a single, scannable workspace.",
+    stack: ["AWS", "Kubernetes", "Terraform", "Go", "React"],
+    image:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1600&auto=format&fit=crop",
   },
   {
-    id: 'synth-voice-ops',
-    title: 'Veridian Voice & Support Agent',
-    client: 'Veridian Health Tech',
-    category: 'AI & Automation',
-    year: '2026',
-    summary: 'HIPAA-compliant patient scheduling and triage assistant with sub-500ms voice response latency.',
-    challenge: 'High call-center wait times led to a 28% drop-off in appointment bookings during peak clinic hours.',
-    solution: 'Built a streaming voice and chat orchestration layer with strict PII redaction and direct EHR calendar syncing.',
-    metrics: [
-      { label: 'Wait Time', value: '0 Sec' },
-      { label: 'Bookings Up', value: '+34%' },
-      { label: 'Compliance', value: 'HIPAA / SOC2' },
-    ],
-    stack: ['Node.js', 'WebSockets', 'Vector DB', 'TypeScript', 'AWS'],
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop',
-    featured: false,
+    id: "synth-voice-ops",
+    title: "Veridian Voice",
+    client: "Conversational Support Concept",
+    category: "AI & Automation",
+    year: "2026",
+    number: "05",
+    accent: "Conversational Interfaces",
+    summary:
+      "A voice-first support experience that makes scheduling and common service requests feel more natural.",
+    challenge:
+      "Traditional support journeys can make simple requests feel slow, especially when users have to navigate long forms or wait for an available person.",
+    solution:
+      "A conversational experience concept with clear hand-off points, readable conversation history and human review for sensitive actions.",
+    stack: ["Node.js", "WebSockets", "Vector Search", "TypeScript"],
+    image:
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1600&auto=format&fit=crop",
   },
   {
-    id: 'monolith-commerce',
-    title: 'Monolith Flagship Storefront',
-    client: 'Monolith Audio',
-    category: 'WebGL & 3D',
-    year: '2025',
-    summary: 'Headless commerce flagship combining editorial storytelling with interactive acoustic wave shaders.',
-    challenge: 'Standard e-commerce theme felt generic and failed to communicate the engineering craftsmanship behind their ₹80,000+ studio monitors.',
-    solution: 'Crafted a bespoke headless storefront with reactive audio-visual shaders and instant edge-cached checkout.',
-    metrics: [
-      { label: 'Conversion Lift', value: '+31%' },
-      { label: 'Lighthouse Perf', value: '99 / 100' },
-      { label: 'Bounce Rate', value: '-38%' },
-    ],
-    stack: ['Next.js', 'WebGL', 'Tailwind CSS', 'Stripe', 'GraphQL'],
-    image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop',
-    featured: false,
+    id: "monolith-commerce",
+    title: "Monolith Storefront",
+    client: "Premium Commerce Concept",
+    category: "WebGL & 3D",
+    year: "2025",
+    number: "06",
+    accent: "Digital Retail",
+    summary:
+      "An editorial commerce direction for a premium audio brand, pairing product storytelling with a distinctive digital stage.",
+    challenge:
+      "A standard storefront can make a considered, design-led product feel interchangeable with everything else in the category.",
+    solution:
+      "A bespoke storefront concept built around oversized product imagery, considered typography, purposeful product details and a smooth path to purchase.",
+    stack: ["Next.js", "WebGL", "Tailwind CSS", "Stripe", "GraphQL"],
+    image:
+      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1600&auto=format&fit=crop",
   },
 ];
 
-const categories = ['All Projects', 'Fintech & SaaS', 'WebGL & 3D', 'AI & Automation'];
+const categories = [
+  "All Work",
+  "Fintech & SaaS",
+  "WebGL & 3D",
+  "AI & Automation",
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 export default function Work() {
-  const [selectedCategory, setSelectedCategory] = useState('All Projects');
+  const [selectedCategory, setSelectedCategory] = useState("All Work");
   const [activeProject, setActiveProject] = useState(null);
 
-  const featuredProject = projectsData.find((p) => p.featured);
-  const filteredProjects =
-    selectedCategory === 'All Projects'
-      ? projectsData
-      : projectsData.filter((p) => p.category === selectedCategory);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll();
+
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  const featuredProject = projectsData[0];
+
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === "All Work") {
+      return projectsData;
+    }
+
+    return projectsData.filter(
+      (project) => project.category === selectedCategory
+    );
+  }, [selectedCategory]);
+
+  const activeIndex = activeProject
+    ? projectsData.findIndex(
+        (project) => project.id === activeProject.id
+      )
+    : -1;
+
+  const changeProject = (direction) => {
+    const nextIndex =
+      (activeIndex + direction + projectsData.length) %
+      projectsData.length;
+
+    setActiveProject(projectsData[nextIndex]);
+  };
+
+  // Modal keyboard controls and background scroll lock
+  useEffect(() => {
+    if (!activeProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setActiveProject(null);
+      }
+
+      if (event.key === "ArrowRight") {
+        changeProject(1);
+      }
+
+      if (event.key === "ArrowLeft") {
+        changeProject(-1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeProject, activeIndex]);
 
   return (
-    <div className="min-h-screen bg-[#17191D] text-ivory pt-36 pb-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
-          <div className="max-w-3xl">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-lime mb-4">
-              Selected Work & Case Studies
+    <main className="min-h-screen overflow-hidden bg-[#F2EFE8] text-[#252720]">
+
+      {/* SCROLL PROGRESS */}
+      <motion.div
+        style={{ scaleX: progress }}
+        className="fixed left-0 right-0 top-0 z-[100] h-[3px] origin-left bg-[#C65D3A]"
+      />
+
+      {/* HERO SECTION */}
+      <section className="relative px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:px-14 lg:pb-28">
+
+        <div className="mx-auto max-w-[1440px]">
+
+          <div className="mb-12 flex items-center justify-between gap-5">
+
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#8A887F]">
+              Veltro Labs / Selected explorations
             </p>
-            <h1 className="text-4xl sm:text-6xl font-bold font-heading tracking-tight text-ivory leading-[1.1] mb-6">
-              Systems shipped to production, measured by real impact.
-            </h1>
-            <p className="text-steel text-base sm:text-lg leading-relaxed">
-              Click any case study below to inspect the engineering problem, architectural decisions, and verified production metrics.
-            </p>
+
+            <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A887F] sm:flex">
+              <span className="h-2 w-2 rounded-full bg-[#C65D3A]" />
+              Independent concepts & builds
+            </span>
+
           </div>
 
-          {/* Quick Archive Stats */}
-          <div className="flex gap-8 border-l border-steel/20 pl-6 shrink-0">
-            <div>
-              <span className="text-2xl sm:text-3xl font-bold font-mono text-lime block">24+</span>
-              <span className="text-xs font-mono uppercase text-steel">Systems Shipped</span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-bold font-mono text-ivory block">99.9%</span>
-              <span className="text-xs font-mono uppercase text-steel">Avg. Uptime</span>
-            </div>
-          </div>
-        </div>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
 
-        {/* Flagship Spotlight Card */}
-        {featuredProject && (
-          <div
-            onClick={() => setActiveProject(featuredProject)}
-            className="mb-20 rounded-3xl bg-[#111317] border border-steel/20 hover:border-lime/50 transition-all duration-300 overflow-hidden cursor-pointer group shadow-2xl"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-6 h-[320px] sm:h-[440px] relative overflow-hidden">
-                <img
-                  src={featuredProject.image}
-                  alt={featuredProject.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85"
-                />
-                <div className="absolute top-5 left-5 px-3 py-1 bg-graphite/90 backdrop-blur-md border border-lime/40 rounded-full text-[11px] font-mono uppercase tracking-wider text-lime">
-                  Flagship Case Study • {featuredProject.year}
-                </div>
-              </div>
+            <div className="lg:col-span-9">
 
-              <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between text-xs font-mono text-steel mb-3">
-                    <span>{featuredProject.client}</span>
-                    <span className="text-lime">{featuredProject.category}</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-4xl font-bold text-ivory mb-4 group-hover:text-lime transition-colors">
-                    {featuredProject.title}
-                  </h2>
-                  <p className="text-steel text-sm sm:text-base leading-relaxed mb-8">
-                    {featuredProject.summary}
-                  </p>
+              <motion.p
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="mb-6 text-sm text-[#77766D]"
+              >
+                A closer look at how we think, design and build.
+              </motion.p>
 
-                  {/* Spotlight Metrics */}
-                  <div className="grid grid-cols-3 gap-4 mb-8">
-                    {featuredProject.metrics.map((m, idx) => (
-                      <div key={idx} className="bg-[#17191D] p-3.5 rounded-xl border border-steel/15">
-                        <span className="text-base sm:text-xl font-bold font-mono text-lime block">
-                          {m.value}
-                        </span>
-                        <span className="text-[10px] font-mono uppercase text-steel">
-                          {m.label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              <div className="overflow-hidden">
 
-                <div className="flex items-center justify-between pt-6 border-t border-steel/15">
-                  <div className="flex flex-wrap gap-2">
-                    {featuredProject.stack.slice(0, 4).map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="text-xs font-mono px-2.5 py-1 rounded bg-[#17191D] text-steel border border-steel/20"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 text-sm font-mono font-semibold text-lime group-hover:translate-x-1 transition-transform">
-                    Inspect Build <ArrowUpRight size={16} />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Interactive Category Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-steel/20">
-          <div className="flex flex-wrap gap-2.5">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all border ${
-                    isSelected
-                      ? 'bg-lime text-graphite font-bold border-lime'
-                      : 'bg-[#111317] text-steel border-steel/20 hover:border-lime/40 hover:text-ivory'
-                  }`}
+                <motion.h1
+                  initial={shouldReduceMotion ? false : { y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{
+                    duration: 1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="font-heading text-[clamp(4rem,12vw,11.5rem)] font-medium leading-[0.82] tracking-[-0.085em]"
                 >
-                  {cat}
-                </button>
-              );
-            })}
+                  Selected
+                </motion.h1>
+
+              </div>
+
+              <div className="flex items-end gap-4 overflow-hidden">
+
+                <motion.h1
+                  initial={shouldReduceMotion ? false : { y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{
+                    duration: 1,
+                    delay: 0.15,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="font-heading text-[clamp(4rem,12vw,11.5rem)] font-medium leading-[0.9] tracking-[-0.085em] text-[#C65D3A]"
+                >
+                  work.
+                </motion.h1>
+
+                <motion.span
+                  initial={{ opacity: 0, rotate: -20 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  transition={{ delay: 0.7, duration: 0.6 }}
+                  className="mb-2 hidden font-mono text-xs text-[#8A887F] sm:block"
+                >
+                  ( 01 — 06 )
+                </motion.span>
+
+              </div>
+
+            </div>
+
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="lg:col-span-3 lg:pb-3"
+            >
+
+              <p className="max-w-sm text-base leading-7 text-[#66665E] sm:text-lg">
+                Digital experiences shaped around real problems. A collection
+                of interface directions, product explorations and engineering
+                ideas.
+              </p>
+
+              <a
+                href="#projects"
+                className="mt-7 inline-flex items-center gap-3 border-b border-[#252720]/30 pb-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:border-[#C65D3A] hover:text-[#C65D3A]"
+              >
+                Explore the work
+                <ArrowDownRight size={16} />
+              </a>
+
+            </motion.div>
+
           </div>
 
-          <span className="text-xs font-mono text-steel">
-            Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
-          </span>
         </div>
 
-        {/* Filterable Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
+      </section>
+
+      {/* ANIMATED MARQUEE */}
+      <div className="overflow-hidden border-y border-[#252720]/15 py-5">
+
+        <motion.div
+          animate={shouldReduceMotion ? {} : { x: ["0%", "-50%"] }}
+          transition={{
+            duration: 28,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="flex w-max"
+        >
+
+          {[0, 1].map((copy) => (
             <div
-              key={project.id}
-              onClick={() => setActiveProject(project)}
-              className="rounded-2xl bg-[#111317] border border-steel/15 hover:border-lime/50 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer group"
+              key={copy}
+              className="flex shrink-0 items-center gap-8 pr-8 font-mono text-[10px] uppercase tracking-[0.24em] text-[#77766D] sm:gap-12 sm:text-xs"
             >
-              <div>
-                <div className="h-56 relative overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111317] via-transparent to-transparent"></div>
-                  <span className="absolute top-4 left-4 text-[11px] font-mono px-2.5 py-1 rounded bg-graphite/90 text-lime border border-lime/30">
-                    {project.category}
-                  </span>
-                  <span className="absolute top-4 right-4 text-[11px] font-mono px-2.5 py-1 rounded bg-graphite/90 text-steel">
-                    {project.year}
-                  </span>
-                </div>
 
-                <div className="p-6">
-                  <span className="text-xs font-mono text-steel block mb-1">
-                    {project.client}
-                  </span>
-                  <h3 className="text-xl font-bold text-ivory mb-3 group-hover:text-lime transition-colors flex items-center justify-between">
-                    {project.title}
-                    <ArrowUpRight size={18} className="text-steel group-hover:text-lime transition-colors" />
-                  </h3>
-                  <p className="text-sm text-steel leading-relaxed mb-6">
-                    {project.summary}
-                  </p>
-                </div>
-              </div>
+              {[
+                "Strategy",
+                "Digital Craft",
+                "Engineering",
+                "Experiments",
+                "Technology",
+              ].map((item) => (
+                <React.Fragment key={`${copy}-${item}`}>
+                  <span>{item}</span>
+                  <span className="text-[#C65D3A]">✳</span>
+                </React.Fragment>
+              ))}
 
-              <div className="px-6 pb-6 pt-4 border-t border-steel/15 flex items-center justify-between">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 3).map((t, i) => (
-                    <span
-                      key={i}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#17191D] text-steel border border-steel/15"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <span className="text-xs font-mono text-lime font-semibold">
-                  Read Case &rarr;
-                </span>
-              </div>
             </div>
           ))}
-        </div>
 
-        {/* Bottom Engineering Standards & CTA */}
-        <div className="mt-28 pt-16 border-t border-steel/15">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#111317] border border-steel/20 rounded-3xl p-8 sm:p-12">
-            <div className="lg:col-span-8">
-              <span className="text-xs font-mono uppercase tracking-widest text-lime block mb-3">
-                // READY FOR YOUR BUILD?
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-bold text-ivory mb-4">
-                Want your product featured in our next case study?
-              </h2>
-              <p className="text-steel text-sm sm:text-base max-w-2xl leading-relaxed">
-                Whether you are launching an MVP from scratch or re-architecting a high-traffic platform, our engineering team is ready to scope your build.
-              </p>
-            </div>
-            <div className="lg:col-span-4 flex lg:justify-end">
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-lime text-graphite font-bold font-mono text-xs uppercase tracking-wider rounded-xl hover:bg-lime/90 transition-all shadow-[0_0_25px_rgba(132,204,22,0.3)]"
-              >
-                Start Your Project <ArrowUpRight size={16} />
-              </Link>
-            </div>
-          </div>
-        </div>
+        </motion.div>
 
       </div>
 
-      {/* Interactive Case Study Inspector Modal */}
-      {activeProject && (
-        <div
-          onClick={() => setActiveProject(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-[#111317] border border-steel/30 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-8"
-          >
-            {/* Modal Banner Image */}
-            <div className="h-60 sm:h-72 relative">
-              <img
-                src={activeProject.image}
-                alt={activeProject.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111317] via-[#111317]/40 to-transparent"></div>
-              <button
-                onClick={() => setActiveProject(null)}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-graphite/90 border border-steel/30 text-ivory hover:text-lime hover:border-lime flex items-center justify-center transition-colors"
-                aria-label="Close modal"
-              >
-                <X size={20} />
-              </button>
+      {/* FEATURED PROJECT */}
+      <section className="px-5 py-20 sm:px-8 sm:py-28 lg:px-14">
 
-              <div className="absolute bottom-6 left-6 right-6">
-                <span className="text-xs font-mono text-lime uppercase tracking-wider block mb-1">
-                  {activeProject.client} • {activeProject.category}
-                </span>
-                <h2 className="text-2xl sm:text-4xl font-bold text-ivory">
-                  {activeProject.title}
-                </h2>
-              </div>
-            </div>
+        <div className="mx-auto max-w-[1440px]">
 
-            {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-6">
-              {/* Metrics Row */}
-              <div className="grid grid-cols-3 gap-4">
-                {activeProject.metrics.map((m, idx) => (
-                  <div key={idx} className="bg-[#17191D] p-4 rounded-xl border border-steel/15">
-                    <span className="text-lg sm:text-2xl font-bold font-mono text-lime block">
-                      {m.value}
-                    </span>
-                    <span className="text-[11px] font-mono uppercase text-steel">
-                      {m.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+          <div className="mb-7 flex items-center justify-between">
 
-              {/* Challenge & Solution */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="bg-[#17191D]/70 p-5 rounded-2xl border border-steel/15">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-steel mb-2">
-                    01 / The Bottleneck
-                  </h4>
-                  <p className="text-sm text-ivory/90 leading-relaxed">
-                    {activeProject.challenge}
-                  </p>
-                </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A887F]">
+              01 / In the spotlight
+            </p>
 
-                <div className="bg-[#17191D]/70 p-5 rounded-2xl border border-lime/20">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-lime mb-2">
-                    02 / Veltro Architecture
-                  </h4>
-                  <p className="text-sm text-ivory/90 leading-relaxed">
-                    {activeProject.solution}
-                  </p>
-                </div>
-              </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A887F]">
+              Featured exploration
+            </p>
 
-              {/* Stack & CTA */}
-              <div className="pt-4 border-t border-steel/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-2">
-                  {activeProject.stack.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs font-mono px-3 py-1 rounded-md bg-[#17191D] text-steel border border-steel/20"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <Link
-                  to={`/contact?ref=${activeProject.id}`}
-                  onClick={() => setActiveProject(null)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-lime text-graphite font-semibold text-sm rounded-xl hover:bg-lime/90 transition-colors shrink-0"
-                >
-                  Build Something Similar <ArrowUpRight size={16} />
-                </Link>
-              </div>
-            </div>
           </div>
+
+          <motion.button
+            type="button"
+            onClick={() => setActiveProject(featuredProject)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={reveal}
+            className="group grid w-full overflow-hidden bg-[#E7E2D8] text-left lg:grid-cols-2"
+          >
+
+            <div className="relative min-h-[300px] overflow-hidden sm:min-h-[480px]">
+
+              <motion.img
+                src={featuredProject.image}
+                alt={featuredProject.title}
+                whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+                transition={{ duration: 1.1 }}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+
+              <span className="absolute bottom-6 left-6 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
+                {featuredProject.accent}
+              </span>
+
+              <span className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full border border-white/60 text-white transition-all duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#252720]">
+                <ArrowUpRight size={20} />
+              </span>
+
+            </div>
+
+            <div className="flex flex-col justify-between p-7 sm:p-12 lg:p-14">
+
+              <div>
+
+                <div className="mb-10 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A887F]">
+                  <span>{featuredProject.category}</span>
+                  <span>{featuredProject.year} / {featuredProject.number}</span>
+                </div>
+
+                <h2 className="max-w-xl font-heading text-4xl font-medium leading-[0.98] tracking-[-0.055em] sm:text-6xl">
+                  {featuredProject.title}
+                  <span className="block text-[#C65D3A]">
+                    reimagined.
+                  </span>
+                </h2>
+
+                <p className="mb-8 mt-7 max-w-lg text-sm leading-7 text-[#66665E] sm:text-base">
+                  {featuredProject.summary}
+                </p>
+
+              </div>
+
+              <div className="mt-8 flex items-center justify-between border-t border-[#252720]/15 pt-5">
+
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77766D]">
+                  View project notes
+                </span>
+
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C65D3A] text-white transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight size={18} />
+                </span>
+
+              </div>
+
+            </div>
+
+          </motion.button>
+
         </div>
-      )}
-    </div>
+
+      </section>
+
+      {/* PROJECT ARCHIVE */}
+      <section
+        id="projects"
+        className="bg-[#E8E4DB] px-5 py-20 sm:px-8 sm:py-28 lg:px-14"
+      >
+
+        <div className="mx-auto max-w-[1440px]">
+
+          <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:items-end">
+
+            <div className="lg:col-span-5">
+
+              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A887F]">
+                02 / The archive
+              </p>
+
+              <h2 className="font-heading text-4xl font-medium tracking-[-0.06em] sm:text-6xl">
+                Ideas into
+                <span className="text-[#C65D3A]"> interfaces.</span>
+              </h2>
+
+            </div>
+
+            <p className="max-w-md text-sm leading-7 text-[#77766D] lg:col-span-4 lg:col-start-9">
+              Browse a selection of concept builds across product design,
+              intelligent systems and interactive experiences.
+            </p>
+
+          </div>
+
+          {/* CATEGORY FILTERS */}
+          <div className="mb-10 flex flex-col gap-5 border-y border-[#252720]/15 py-5 md:flex-row md:items-center md:justify-between">
+
+            <div className="flex flex-wrap gap-2">
+
+              {categories.map((category) => {
+                const selected = selectedCategory === category;
+
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedCategory(category)}
+                    className={`rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.14em] transition-all duration-300 ${
+                      selected
+                        ? "border-[#252720] bg-[#252720] text-[#F2EFE8]"
+                        : "border-[#252720]/20 text-[#77766D] hover:border-[#C65D3A] hover:text-[#C65D3A]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+
+            </div>
+
+            <motion.span
+              key={filteredProjects.length}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A887F]"
+            >
+              {String(filteredProjects.length).padStart(2, "0")} Projects
+            </motion.span>
+
+          </div>
+
+          {/* ANIMATED PROJECT GRID */}
+          <motion.div
+            layout
+            className="grid gap-x-7 gap-y-14 md:grid-cols-2 xl:grid-cols-3"
+          >
+
+            <AnimatePresence mode="popLayout">
+
+              {filteredProjects.map((project, index) => (
+
+                <motion.button
+                  layout
+                  key={project.id}
+                  type="button"
+                  onClick={() => setActiveProject(project)}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, y: 28 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{
+                    opacity: 0,
+                    y: 18,
+                    transition: { duration: 0.18 },
+                  }}
+                  transition={{
+                    duration: 0.55,
+                    delay: shouldReduceMotion ? 0 : index * 0.045,
+                  }}
+                  className="group text-left"
+                >
+
+                  <div className="relative mb-5 aspect-[4/3] overflow-hidden bg-[#D8D2C7]">
+
+                    <motion.img
+                      src={project.image}
+                      alt={project.title}
+                      whileHover={
+                        shouldReduceMotion ? {} : { scale: 1.07 }
+                      }
+                      transition={{ duration: 0.9 }}
+                      className="h-full w-full object-cover"
+                    />
+
+                    <div className="absolute inset-0 bg-[#252720]/0 transition-colors duration-500 group-hover:bg-[#252720]/10" />
+
+                    <span className="absolute left-4 top-4 bg-[#F2EFE8] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#77766D]">
+                      {project.category}
+                    </span>
+
+                    <span className="absolute bottom-4 right-4 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-[#C65D3A] text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                      <ArrowUpRight size={17} />
+                    </span>
+
+                  </div>
+
+                  <div className="flex items-center justify-between border-b border-[#252720]/15 pb-3 font-mono text-[9px] uppercase tracking-[0.16em] text-[#8A887F]">
+                    <span>{project.client}</span>
+                    <span>{project.number} / 06</span>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-4 pt-4">
+
+                    <div>
+
+                      <h3 className="font-heading text-2xl font-medium tracking-[-0.04em] transition-colors duration-300 group-hover:text-[#C65D3A]">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-2 max-w-sm text-sm leading-6 text-[#77766D]">
+                        {project.summary}
+                      </p>
+
+                    </div>
+
+                    <span className="mt-1 shrink-0 font-mono text-[10px] text-[#8A887F]">
+                      {project.year}
+                    </span>
+
+                  </div>
+
+                </motion.button>
+
+              ))}
+
+            </AnimatePresence>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="px-5 py-24 sm:px-8 sm:py-32 lg:px-14">
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.25 }}
+          variants={reveal}
+          className="mx-auto max-w-[1440px]"
+        >
+
+          <div className="grid gap-10 border-t border-[#252720]/20 pt-10 lg:grid-cols-12 lg:items-end">
+
+            <div className="lg:col-span-8">
+
+              <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C65D3A]">
+                03 / Your turn
+              </p>
+
+              <h2 className="max-w-4xl font-heading text-5xl font-medium leading-[0.94] tracking-[-0.065em] sm:text-7xl lg:text-8xl">
+                Have a good
+                <span className="text-[#C65D3A]"> problem?</span>
+                <br />
+                Let’s build.
+              </h2>
+
+            </div>
+
+            <div className="lg:col-span-4 lg:pb-2">
+
+              <p className="mb-7 max-w-sm text-sm leading-7 text-[#77766D]">
+                Tell us what you are trying to make better. We’ll help shape
+                the next steps, from the first idea to a thoughtful digital
+                product.
+              </p>
+
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-4 border-b border-[#252720] pb-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:border-[#C65D3A] hover:text-[#C65D3A]"
+              >
+                Start a conversation
+
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C65D3A] text-white transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight size={17} />
+                </span>
+
+              </Link>
+
+            </div>
+
+          </div>
+
+        </motion.div>
+
+      </section>
+
+      {/* CASE STUDY MODAL */}
+      <AnimatePresence>
+
+        {activeProject && (
+
+          <motion.div
+            key="project-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setActiveProject(null)}
+            className="fixed inset-0 z-[110] flex items-start justify-center overflow-y-auto bg-[#252720]/75 p-3 backdrop-blur-md sm:p-6"
+          >
+
+            <motion.article
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 40, scale: 0.98 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.99 }}
+              transition={{
+                duration: 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              onClick={(event) => event.stopPropagation()}
+              className="my-auto w-full max-w-5xl overflow-hidden bg-[#F2EFE8] text-[#252720] shadow-2xl"
+            >
+
+              {/* MODAL IMAGE */}
+              <div className="relative h-[260px] overflow-hidden sm:h-[420px]">
+
+                <motion.img
+                  key={activeProject.image}
+                  initial={{ scale: 1.08 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.1 }}
+                  src={activeProject.image}
+                  alt={activeProject.title}
+                  className="h-full w-full object-cover"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#252720]/75 via-[#252720]/10 to-transparent" />
+
+                <div className="absolute left-5 top-5 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white sm:left-8 sm:top-8">
+                  <span className="h-2 w-2 rounded-full bg-[#C65D3A]" />
+                  Project notes / {activeProject.number}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(null)}
+                  aria-label="Close project details"
+                  className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/50 text-white transition-all hover:rotate-90 hover:bg-white hover:text-[#252720] sm:right-8 sm:top-8"
+                >
+                  <X size={19} />
+                </button>
+
+                <div className="absolute bottom-7 left-5 right-5 sm:bottom-10 sm:left-10">
+
+                  <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+                    {activeProject.category} / {activeProject.year}
+                  </p>
+
+                  <h2 className="max-w-3xl font-heading text-4xl font-medium leading-[0.95] tracking-[-0.06em] text-white sm:text-7xl">
+                    {activeProject.title}
+                  </h2>
+
+                </div>
+
+              </div>
+
+              {/* MODAL CONTENT */}
+              <div className="p-6 sm:p-10 lg:p-12">
+
+                <div className="grid gap-8 border-b border-[#252720]/15 pb-9 md:grid-cols-12">
+
+                  <div className="md:col-span-7">
+
+                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C65D3A]">
+                      The overview
+                    </p>
+
+                    <p className="max-w-2xl text-lg leading-8 text-[#55564F] sm:text-xl">
+                      {activeProject.summary}
+                    </p>
+
+                  </div>
+
+                  <div className="md:col-span-4 md:col-start-9">
+
+                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A887F]">
+                      Discipline
+                    </p>
+
+                    <p className="text-sm leading-6 text-[#55564F]">
+                      {activeProject.accent}
+                    </p>
+
+                    <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A887F]">
+                      {activeProject.client}
+                    </p>
+
+                  </div>
+
+                </div>
+
+                {/* CHALLENGE AND APPROACH */}
+                <div className="grid gap-8 py-9 sm:grid-cols-2">
+
+                  <div>
+
+                    <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A887F]">
+                      01 / The challenge
+                    </p>
+
+                    <p className="text-sm leading-7 text-[#55564F]">
+                      {activeProject.challenge}
+                    </p>
+
+                  </div>
+
+                  <div>
+
+                    <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C65D3A]">
+                      02 / The approach
+                    </p>
+
+                    <p className="text-sm leading-7 text-[#55564F]">
+                      {activeProject.solution}
+                    </p>
+
+                  </div>
+
+                </div>
+
+                {/* TECHNOLOGY */}
+                <div className="flex flex-col gap-6 border-t border-[#252720]/15 pt-7 sm:flex-row sm:items-end sm:justify-between">
+
+                  <div>
+
+                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A887F]">
+                      Technology direction
+                    </p>
+
+                    <div className="flex max-w-2xl flex-wrap gap-2">
+
+                      {activeProject.stack.map((technology) => (
+
+                        <span
+                          key={technology}
+                          className="border border-[#252720]/15 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-[#66665E]"
+                        >
+                          {technology}
+                        </span>
+
+                      ))}
+
+                    </div>
+
+                  </div>
+
+                  <Link
+                    to={`/contact?ref=${activeProject.id}`}
+                    onClick={() => setActiveProject(null)}
+                    className="inline-flex shrink-0 items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#C65D3A] transition-all hover:gap-5"
+                  >
+                    Discuss a similar build
+                    <ArrowUpRight size={16} />
+                  </Link>
+
+                </div>
+
+                {/* PREVIOUS / NEXT */}
+                <div className="mt-10 flex items-center justify-between border-t border-[#252720]/15 pt-5">
+
+                  <button
+                    type="button"
+                    onClick={() => changeProject(-1)}
+                    className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#77766D] transition-colors hover:text-[#C65D3A]"
+                  >
+                    <ArrowLeft size={15} />
+                    Previous
+                  </button>
+
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#8A887F]">
+                    {activeProject.number} / 06
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => changeProject(1)}
+                    className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#77766D] transition-colors hover:text-[#C65D3A]"
+                  >
+                    Next
+                    <ArrowRight size={15} />
+                  </button>
+
+                </div>
+
+              </div>
+
+            </motion.article>
+
+          </motion.div>
+
+        )}
+
+      </AnimatePresence>
+
+    </main>
   );
 }
